@@ -22,6 +22,18 @@ The project signs with "Sign to Run Locally", so no Apple developer account is n
 
 The project uses Xcode's folder-synced groups: any `.swift` file you add under `Toolnest/` is compiled automatically.
 
+## Updating
+
+The source lives in the private GitHub repository `shiiban/toolnest`, checked out at `~/Developer/Toolnest`.
+To get the latest version, use any of these. Each one pulls from GitHub, builds a Release copy, installs it to
+`/Applications/Toolnest.app` (or `~/Applications` if that isn't writable) and reopens it:
+
+- **Update Toolnest…** in Toolnest's menu-bar menu
+- Double-click `scripts/Update Toolnest.command` in Finder
+- Run `scripts/update-toolnest.sh` in Terminal
+
+Open Toolnest from Applications (or Spotlight) so you always run the installed copy.
+
 ## Permissions the app asks for
 
 | Permission | Used by |

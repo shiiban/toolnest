@@ -4,6 +4,7 @@ struct MenuBarContent: View {
     @State private var awake = KeepAwake.shared
     @State private var jobs = JobCenter.shared
     @State private var recorder = ScreenRecorder.shared
+    @State private var updater = Updater.shared
 
     var body: some View {
         if recorder.isRecording {
@@ -33,6 +34,10 @@ struct MenuBarContent: View {
         Button("Pick a Color") { ColorSampler.sample() }
         Button("Eject All Disks") { Task { await EjectAll.run() } }
         Divider()
+        Button(updater.isUpdating ? "Updating Toolnest…" : "Update Toolnest…") { updater.run() }
+            .disabled(!updater.isAvailable || updater.isUpdating)
+            .help(updater.isAvailable ? "Get the latest version from GitHub, rebuild and reopen"
+                                      : "Needs the GitHub copy at ~/Developer/Toolnest")
         SettingsLink { Text("Settings…") }
         Button("Quit Toolnest") { NSApp.terminate(nil) }
             .keyboardShortcut("q")
