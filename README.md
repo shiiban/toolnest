@@ -1,0 +1,58 @@
+# Toolnest
+
+A native macOS toolbox: 72 tools for video, audio, images, PDFs, on-device AI, text, files and your Mac, in one app.
+
+Press **⌃⌥Space** anywhere to open the tool picker. Press **⌃⌥V** for clipboard history.
+
+## Requirements
+
+- macOS 26 (Tahoe) or later
+- Xcode 26 or later to build
+- Optional helpers, installable from inside the app with one click (needs [Homebrew](https://brew.sh)):
+  - **FFmpeg** for most video and audio tools
+  - **yt-dlp** for Download Video
+- Apple Intelligence turned on for Summarize and dictation cleanup
+
+## Build and run
+
+1. Open `Toolnest.xcodeproj` in Xcode.
+2. Select the **Toolnest** scheme and **My Mac**, then press **⌘R**.
+
+The project signs with "Sign to Run Locally", so no Apple developer account is needed. To keep privacy permissions (Screen Recording, Microphone, Accessibility) from being asked again after every rebuild, pick your own team under *Signing & Capabilities*.
+
+The project uses Xcode's folder-synced groups: any `.swift` file you add under `Toolnest/` is compiled automatically.
+
+## Permissions the app asks for
+
+| Permission | Used by |
+| --- | --- |
+| Screen Recording | Record Screen, Screenshot, Capture Text, Color Picker |
+| Microphone | Record Audio, Dictation, screen recordings with narration |
+| Speech Recognition | Transcribe, Record Audio, Dictation, automatic subtitles |
+| Accessibility | Dictation and clipboard paste into other apps |
+| Automation (System Events) | Hiding the Dock in Presentation Mode |
+
+## Project layout
+
+```
+Toolnest/
+  App/        App entry, delegate, global state, settings
+  Core/       Tool catalog, background jobs, output folders, FFmpeg, hotkeys, Finder services
+  Engines/    Image, PDF, speech, document and Apple Intelligence helpers
+  Tools/      One SwiftUI view per tool, grouped by category
+  UI/         Main window, picker panel, shared components, settings
+```
+
+## How results are saved
+
+Every run writes into a private staging folder first. Only when the whole batch succeeds is it moved to
+`~/Downloads/Toolnest/<date> <tool name>/` (or the folder you choose in Settings). Original files are never changed,
+except by Batch Rename, which renames in place and offers Undo.
+
+## Known limits in this first version
+
+- Screenshot captures an area, a window or the full screen; scrolling capture is not built yet.
+- Record Screen records a display, window or app picked in the system picker; recording a dragged region is not built yet.
+- Web Page to PDF saves one continuous page rather than paginated sheets.
+- Search Files uses Apple's English sentence model; other languages match best on exact words.
+- Licensing, checkout and the marketing website are not part of this build.
