@@ -32,7 +32,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         Task { @MainActor in
             if SettingsStore.shared.clipboardEnabled { ClipboardHistory.shared.start() }
             DictationController.shared.installKeyMonitorIfEnabled()
-            WindowManager.shared.showMain()
+            SettingsStore.shared.applyActivationPolicy()
+            // Start quietly unless asked otherwise; the very first launch always shows the window.
+            let defaults = UserDefaults.standard
+            let firstLaunch = !defaults.bool(forKey: "hasLaunchedBefore")
+            defaults.set(true, forKey: "hasLaunchedBefore")
+            if firstLaunch || SettingsStore.shared.openWindowAtLaunch {
+                WindowManager.shared.showMain()
+            }
             DockController.shared.refresh()
         }
     }

@@ -42,6 +42,13 @@ private struct GeneralSettings: View {
                 }
                 .pickerStyle(.segmented)
                 Toggle("Show Toolnest in the menu bar", isOn: $settings.showInMenuBar)
+                Toggle("Show Toolnest in the Dock", isOn: $settings.showDockIcon)
+            }
+            Section("Startup") {
+                Toggle("Start Toolnest when you log in", isOn: $settings.launchAtLogin)
+                Toggle("Open the Toolnest window when it starts", isOn: $settings.openWindowAtLaunch)
+                Text("With the window closed, Toolnest keeps running quietly: press ⌃⌥Space from any app, or use the Tool Dock and menu-bar icon.")
+                    .font(.caption).foregroundStyle(.secondary)
             }
         }
         .formStyle(.grouped)

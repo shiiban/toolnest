@@ -7,6 +7,18 @@ final class FloatingPanel: NSPanel {
     var allowsKey = true
     override var canBecomeKey: Bool { allowsKey }
     override var canBecomeMain: Bool { false }
+    /// Sees ⌘-key presses before the main menu does; return true to swallow the event.
+    var keyHandler: ((NSEvent) -> Bool)?
+
+    override func performKeyEquivalent(with event: NSEvent) -> Bool {
+        if event.type == .keyDown, let keyHandler, keyHandler(event) { return true }
+        return super.performKeyEquivalent(with: event)
+    }
+
+    override func sendEvent(_ event: NSEvent) {
+        if event.type == .keyDown, let keyHandler, keyHandler(event) { return }
+        super.sendEvent(event)
+    }
 
     convenience init(size: NSSize, radius: CGFloat = 18) {
         self.init(contentRect: NSRect(origin: .zero, size: size),
@@ -86,6 +98,19 @@ final class PickerPanelController {
         if panel?.isVisible == true { hide() } else { show() }
     }
 
+    /// True while the search panel is open and has the keyboard, so ⌘0–⌘8 belong to it.
+    var ownsKeyboard: Bool { panel?.isVisible == true && panel?.isKeyWindow == true }
+
+    /// ⌘1–⌘8 opens a category inside the panel, ⌘0 goes back to all categories.
+    @discardableResult
+    func handleCategoryShortcut(_ number: Int) -> Bool {
+        guard ownsKeyboard else { return false }
+        if number == 0 { model.leaveScope(); return true }
+        guard let c = ToolCategory.allCases.first(where: { $0.shortcutNumber == number }) else { return false }
+        model.enter(c)
+        return true
+    }
+
     /// Hides the panel and stops watching for outside clicks. Safe to call when already hidden.
     func hide() {
         panel?.orderOut(nil)
@@ -100,6 +125,11 @@ final class PickerPanelController {
             p.setGlassContent(PickerView(model: model) { [weak self] tool in
                 self?.choose(tool)
             }.environment(AppState.shared))
+            p.keyHandler = { [weak self] event in
+                guard event.modifierFlags.intersection(.deviceIndependentFlagsMask) == .command,
+                      let chars = event.charactersIgnoringModifiers, let n = Int(chars), (0...8).contains(n) else { return false }
+                return MainActor.assumeIsolated { self?.handleCategoryShortcut(n) ?? false }
+            }
             panel = p
         }
         panel?.centerOnActiveScreen()

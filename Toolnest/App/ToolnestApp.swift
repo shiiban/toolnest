@@ -19,11 +19,16 @@ struct ToolnestApp: App {
                     .keyboardShortcut("k")
             }
             CommandMenu("Tools") {
-                Button("All Tools") { AppState.shared.sidebar = .home; WindowManager.shared.showMain() }
+                Button("All Tools") {
+                    if PickerPanelController.shared.handleCategoryShortcut(0) { return }
+                    AppState.shared.sidebar = .home; WindowManager.shared.showMain()
+                }
                     .keyboardShortcut("0")
                 Divider()
                 ForEach(ToolCategory.allCases) { category in
                     Button(category.title) {
+                        // While the search panel has the keyboard, open the category there instead.
+                        if PickerPanelController.shared.handleCategoryShortcut(category.shortcutNumber) { return }
                         AppState.shared.sidebar = .category(category)
                         WindowManager.shared.showMain()
                     }
