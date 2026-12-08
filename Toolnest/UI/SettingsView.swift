@@ -114,7 +114,7 @@ private struct ShortcutSettings: View {
                 LabeledContent("Show or hide the Tool Dock", value: "⌃⌥D")
                 LabeledContent("Open favorite 1 … 9", value: "⌃⌥1 … ⌃⌥9")
                 LabeledContent("Open clipboard history", value: "⌃⌥V")
-                LabeledContent("Jump to a category", value: "⌘1 … ⌘8")
+                LabeledContent("Jump to a category", value: "⌘1 … ⌘9")
             }
             Section("Tool Dock") {
                 Toggle("Show a dock of favorite tools on the screen edge", isOn: $settings.dockEnabled)

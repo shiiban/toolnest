@@ -236,7 +236,7 @@ struct LauncherView: View {
         HStack(spacing: 6) {
             Image(systemName: "shippingbox.fill").foregroundStyle(Theme.brand)
             Text("Toolnest").font(.system(size: 12, weight: .semibold))
-            Text("· 72 tools · results go to Downloads/Toolnest").font(.system(size: 12)).foregroundStyle(.secondary)
+            Text("· \(ToolCatalog.all.count) tools · results go to Downloads/Toolnest").font(.system(size: 12)).foregroundStyle(.secondary)
             Spacer()
             KeyCap(text: "⌃"); KeyCap(text: "⌥"); KeyCap(text: "Space")
             Text("from any app").font(.system(size: 12)).foregroundStyle(.secondary)

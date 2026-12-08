@@ -84,6 +84,15 @@ enum ToolViewFactory {
         case .wifiPassword: return AnyView(WifiPasswordTool())
         case .ejectDisks: return AnyView(EjectDisksTool())
         case .presentationMode: return AnyView(PresentationModeTool())
+        // Developer
+        case .jsonFormatter: return AnyView(JSONFormatterTool())
+        case .base64: return AnyView(Base64Tool())
+        case .hashGenerator: return AnyView(HashGeneratorTool())
+        case .uuidGenerator: return AnyView(UUIDGeneratorTool())
+        case .jwtDecoder: return AnyView(JWTDecoderTool())
+        case .timestampConverter: return AnyView(TimestampConverterTool())
+        case .diffChecker: return AnyView(DiffCheckerTool())
+        case .regexTester: return AnyView(RegexTesterTool())
         }
     }
 }

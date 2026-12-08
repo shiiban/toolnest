@@ -101,7 +101,7 @@ final class PickerPanelController {
     /// True while the search panel is open and has the keyboard, so ⌘0–⌘8 belong to it.
     var ownsKeyboard: Bool { panel?.isVisible == true && panel?.isKeyWindow == true }
 
-    /// ⌘1–⌘8 opens a category inside the panel, ⌘0 goes back to all categories.
+    /// ⌘1–⌘9 opens a category inside the panel, ⌘0 goes back to all categories.
     @discardableResult
     func handleCategoryShortcut(_ number: Int) -> Bool {
         guard ownsKeyboard else { return false }
@@ -127,7 +127,7 @@ final class PickerPanelController {
             }.environment(AppState.shared))
             p.keyHandler = { [weak self] event in
                 guard event.modifierFlags.intersection(.deviceIndependentFlagsMask) == .command,
-                      let chars = event.charactersIgnoringModifiers, let n = Int(chars), (0...8).contains(n) else { return false }
+                      let chars = event.charactersIgnoringModifiers, let n = Int(chars), (0...9).contains(n) else { return false }
                 return MainActor.assumeIsolated { self?.handleCategoryShortcut(n) ?? false }
             }
             panel = p
@@ -292,7 +292,7 @@ struct PickerView: View {
             HStack(spacing: 6) {
                 KeyCap(text: "↑"); KeyCap(text: "↓"); Text("move").padding(.trailing, 8)
                 KeyCap(text: "↵"); Text(model.scope == nil && model.query.isEmpty ? "open" : "run").padding(.trailing, 8)
-                KeyCap(text: "⌘1–8"); Text("category")
+                KeyCap(text: "⌘1–9"); Text("category")
                 Spacer()
                 Circle().fill(Theme.brand).frame(width: 6, height: 6)
                 Text("Toolnest").fontWeight(.semibold)

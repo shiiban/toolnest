@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum ToolCategory: String, CaseIterable, Identifiable, Codable {
-    case video, audio, images, pdf, ai, text, files, mac
+    case video, audio, images, pdf, ai, text, files, mac, developer
 
     var id: String { rawValue }
 
@@ -15,6 +15,7 @@ enum ToolCategory: String, CaseIterable, Identifiable, Codable {
         case .text: "Text"
         case .files: "Files"
         case .mac: "Mac"
+        case .developer: "Developer"
         }
     }
 
@@ -28,6 +29,7 @@ enum ToolCategory: String, CaseIterable, Identifiable, Codable {
         case .text: "textformat"
         case .files: "folder"
         case .mac: "macbook"
+        case .developer: "chevron.left.forwardslash.chevron.right"
         }
     }
 
@@ -41,10 +43,11 @@ enum ToolCategory: String, CaseIterable, Identifiable, Codable {
         case .text: Theme.blue
         case .files: Theme.sand
         case .mac: Theme.slate
+        case .developer: Theme.blue
         }
     }
 
-    /// 1-based index used for the ⌘1…⌘8 shortcuts.
+    /// 1-based index used for the ⌘1…⌘9 shortcuts.
     var shortcutNumber: Int { (ToolCategory.allCases.firstIndex(of: self) ?? 0) + 1 }
 }
 
@@ -72,6 +75,8 @@ enum ToolID: String, CaseIterable, Identifiable, Codable {
     case batchRename, qrCode, zipUnzip, findDuplicates
     // Mac
     case keepAwake, clipboardHistory, batteryHealth, networkSpeed, diskSpeed, wifiPassword, ejectDisks, presentationMode
+    // Developer
+    case jsonFormatter, base64, hashGenerator, uuidGenerator, jwtDecoder, timestampConverter, diffChecker, regexTester
 
     var id: String { rawValue }
     var tool: Tool { ToolCatalog.tool(self) }
@@ -183,6 +188,16 @@ enum ToolCatalog {
         Tool(id: .wifiPassword, name: "Wi-Fi Password & QR", summary: "Reveal a saved password, share a join code.", category: .mac, symbol: "wifi", keywords: ["network", "share"]),
         Tool(id: .ejectDisks, name: "Eject All Disks", summary: "Safely eject every external drive at once.", category: .mac, symbol: "eject", keywords: ["unmount", "usb"]),
         Tool(id: .presentationMode, name: "Presentation Mode", summary: "Hide desktop clutter before you share.", category: .mac, symbol: "rectangle.on.rectangle", keywords: ["screen share", "meeting", "zoom"]),
+
+        // MARK: Developer
+        Tool(id: .jsonFormatter, name: "JSON Formatter", summary: "Pretty-print, minify and validate JSON.", category: .developer, symbol: "curlybraces", keywords: ["json", "beautify", "validate", "lint"]),
+        Tool(id: .base64, name: "Base64", summary: "Encode and decode text or files.", category: .developer, symbol: "character.textbox", keywords: ["encode", "decode", "base64url"]),
+        Tool(id: .hashGenerator, name: "Hash Generator", summary: "MD5, SHA-1, SHA-256 and SHA-512 of text or files.", category: .developer, symbol: "number", keywords: ["checksum", "sha256", "md5", "verify"]),
+        Tool(id: .uuidGenerator, name: "UUID Generator", summary: "Make random v4 UUIDs in bulk.", category: .developer, symbol: "dice", keywords: ["guid", "id", "random"]),
+        Tool(id: .jwtDecoder, name: "JWT Decoder", summary: "Read a token's header, claims and expiry.", category: .developer, symbol: "key.horizontal", keywords: ["token", "jwt", "auth", "bearer"]),
+        Tool(id: .timestampConverter, name: "Timestamp Converter", summary: "Unix time ↔ ISO 8601 and local time.", category: .developer, symbol: "clock.arrow.2.circlepath", keywords: ["epoch", "unix", "date", "iso"]),
+        Tool(id: .diffChecker, name: "Diff Checker", summary: "Compare two texts line by line.", category: .developer, symbol: "plusminus", keywords: ["compare", "difference", "changes"]),
+        Tool(id: .regexTester, name: "Regex Tester", summary: "Try patterns with live matches and groups.", category: .developer, symbol: "asterisk", keywords: ["regular expression", "pattern", "match", "replace"]),
     ]
 
     private static let byID: [ToolID: Tool] = Dictionary(uniqueKeysWithValues: all.map { ($0.id, $0) })
