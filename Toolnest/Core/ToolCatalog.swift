@@ -66,9 +66,10 @@ enum ToolID: String, CaseIterable, Identifiable, Codable {
          beautifyScreenshot, annotateScreenshot, redactImage, blurFaces, colorPicker, watermark
     // PDF & Docs
     case mergePDFs, splitPDF, organizePDF, deletePages, extractPages, compressPDF, signPDF, addPassword,
-         removePassword, imagesToPDF, pdfToImages, cropPDF, searchablePDF, redactPDF, markdownToPDF, webToPDF, wordToPDF
+         removePassword, imagesToPDF, pdfToImages, cropPDF, searchablePDF, redactPDF, markdownToPDF, webToPDF, wordToPDF,
+         scanDocument, fillForms, convertDocuments
     // AI
-    case transcribe, dictation, extractText, summarize, translate, searchFiles
+    case transcribe, dictation, extractText, summarize, translate, searchFiles, askDocument
     // Text
     case captureText, textToSpeech, wordCounter, caseConverter
     // Files
@@ -159,6 +160,9 @@ enum ToolCatalog {
         Tool(id: .markdownToPDF, name: "Markdown to PDF", summary: "Typeset notes and READMEs as clean PDFs.", category: .pdf, symbol: "number", keywords: ["md", "readme"]),
         Tool(id: .webToPDF, name: "Web Page to PDF", summary: "Save any web page as a PDF.", category: .pdf, symbol: "safari", keywords: ["url", "website", "html"], requirements: [.internet]),
         Tool(id: .wordToPDF, name: "Word to PDF", summary: "Convert Word, RTF, ODT and text files.", category: .pdf, symbol: "doc.text", keywords: ["docx", "rtf", "odt"]),
+        Tool(id: .scanDocument, name: "Scan Document", summary: "Scan pages with your iPhone into one PDF.", category: .pdf, symbol: "doc.viewfinder", keywords: ["continuity camera", "iphone", "scanner", "paper"]),
+        Tool(id: .fillForms, name: "Fill & Flatten Forms", summary: "Fill in PDF forms, then lock the answers.", category: .pdf, symbol: "list.bullet.clipboard", keywords: ["form", "fields", "flatten", "fill"]),
+        Tool(id: .convertDocuments, name: "Convert Documents", summary: "Word, RTF, ODT, HTML, text and PDF.", category: .pdf, symbol: "arrow.left.arrow.right.square", keywords: ["docx", "rtf", "odt", "html", "txt", "format"]),
 
         // MARK: On-device AI
         Tool(id: .transcribe, name: "Transcribe", summary: "Speech to text or subtitles, fully offline.", category: .ai, symbol: "text.bubble", keywords: ["speech", "srt", "captions"]),
@@ -167,6 +171,7 @@ enum ToolCatalog {
         Tool(id: .summarize, name: "Summarize", summary: "Key points from long text, on your Mac.", category: .ai, symbol: "list.bullet.rectangle", keywords: ["tldr", "summary"], requirements: [.appleIntelligence]),
         Tool(id: .translate, name: "Translate", summary: "Text, documents and subtitles, offline.", category: .ai, symbol: "character.bubble", keywords: ["language", "srt"]),
         Tool(id: .searchFiles, name: "Search Files", summary: "Find documents and photos by what they mean.", category: .ai, symbol: "magnifyingglass.circle", keywords: ["semantic", "find"]),
+        Tool(id: .askDocument, name: "Ask a Document", summary: "Ask questions, get answers with sources.", category: .ai, symbol: "questionmark.bubble", keywords: ["chat", "pdf", "question", "answer", "q&a"], requirements: [.appleIntelligence]),
 
         // MARK: Text
         Tool(id: .captureText, name: "Capture Text", summary: "Select part of the screen, copy its text.", category: .text, symbol: "text.cursor", keywords: ["ocr", "screen"]),

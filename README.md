@@ -1,8 +1,20 @@
 # Toolnest
 
-A native macOS toolbox: 72 tools for video, audio, images, PDFs, on-device AI, text, files and your Mac, in one app.
+A native macOS toolbox: 90 tools for video, audio, images, PDFs, on-device AI, text, files, your Mac and developers, in one app.
 
 Press **⌃⌥Space** anywhere to open the tool picker. Press **⌃⌥V** for clipboard history.
+
+## New in 1.1
+
+18 more tools, and a new **Developer** category (⌘9):
+
+| Category | Tools |
+| --- | --- |
+| PDF & Docs | Scan Document (iPhone/iPad via Continuity Camera), Fill & Flatten Forms, Convert Documents (DOCX, RTF, RTFD, ODT, HTML, TXT, PDF) |
+| On-device AI | Ask a Document (answers with quoted sources; needs Apple Intelligence) |
+| Files | Organize Downloads (preview, then move into folders; undo), Storage Explorer |
+| Mac | Login & Background Items (read-only), Dead Pixel Test, Clean Keyboard (needs Accessibility), Display Control |
+| Developer | JSON Formatter, Base64, Hash Generator, UUID Generator, JWT Decoder, Timestamp Converter, Diff Checker, Regex Tester |
 
 ## Requirements
 
@@ -41,7 +53,7 @@ Open Toolnest from Applications (or Spotlight) so you always run the installed c
 | Screen Recording | Record Screen, Screenshot, Capture Text, Color Picker |
 | Microphone | Record Audio, Dictation, screen recordings with narration |
 | Speech Recognition | Transcribe, Record Audio, Dictation, automatic subtitles |
-| Accessibility | Dictation and clipboard paste into other apps |
+| Accessibility | Dictation, clipboard paste into other apps, Clean Keyboard |
 | Automation (System Events) | Hiding the Dock in Presentation Mode |
 
 ## Project layout

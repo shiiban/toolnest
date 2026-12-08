@@ -58,6 +58,9 @@ enum ToolViewFactory {
         case .markdownToPDF: return AnyView(MarkdownToPDFTool())
         case .webToPDF: return AnyView(WebToPDFTool())
         case .wordToPDF: return AnyView(WordToPDFTool())
+        case .scanDocument: return AnyView(ScanDocumentTool())
+        case .fillForms: return AnyView(FillFormsTool())
+        case .convertDocuments: return AnyView(ConvertDocumentsTool())
         // AI
         case .transcribe: return AnyView(TranscribeTool())
         case .dictation: return AnyView(DictationTool())
@@ -65,6 +68,7 @@ enum ToolViewFactory {
         case .summarize: return AnyView(SummarizeTool())
         case .translate: return AnyView(TranslateTool())
         case .searchFiles: return AnyView(SearchFilesTool())
+        case .askDocument: return AnyView(AskDocumentTool())
         // Text
         case .captureText: return AnyView(CaptureTextTool())
         case .textToSpeech: return AnyView(TextToSpeechTool())
