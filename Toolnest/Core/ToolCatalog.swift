@@ -72,9 +72,10 @@ enum ToolID: String, CaseIterable, Identifiable, Codable {
     // Text
     case captureText, textToSpeech, wordCounter, caseConverter
     // Files
-    case batchRename, qrCode, zipUnzip, findDuplicates
+    case batchRename, qrCode, zipUnzip, findDuplicates, organizeDownloads, storageExplorer
     // Mac
-    case keepAwake, clipboardHistory, batteryHealth, networkSpeed, diskSpeed, wifiPassword, ejectDisks, presentationMode
+    case keepAwake, clipboardHistory, batteryHealth, networkSpeed, diskSpeed, wifiPassword, ejectDisks, presentationMode,
+         loginItems, deadPixelTest, cleanKeyboard, displayControl
     // Developer
     case jsonFormatter, base64, hashGenerator, uuidGenerator, jwtDecoder, timestampConverter, diffChecker, regexTester
 
@@ -178,6 +179,8 @@ enum ToolCatalog {
         Tool(id: .qrCode, name: "QR Code", summary: "Make codes for links and Wi-Fi, or read them.", category: .files, symbol: "qrcode", keywords: ["scan", "barcode"]),
         Tool(id: .zipUnzip, name: "Zip & Unzip", summary: "Open ZIP, RAR, 7z and TAR, create ZIPs.", category: .files, symbol: "archivebox", keywords: ["archive", "compress", "extract"]),
         Tool(id: .findDuplicates, name: "Find Duplicates", summary: "Spot identical files and clear the extras.", category: .files, symbol: "doc.on.doc.fill", keywords: ["duplicate", "clean"]),
+        Tool(id: .organizeDownloads, name: "Organize Downloads", summary: "Sort loose files into folders, with undo.", category: .files, symbol: "tray.2", keywords: ["tidy", "clean up", "sort", "downloads"]),
+        Tool(id: .storageExplorer, name: "Storage Explorer", summary: "See which folders and files use the most space.", category: .files, symbol: "chart.bar.doc.horizontal", keywords: ["disk space", "size", "large files", "free up"]),
 
         // MARK: Mac
         Tool(id: .keepAwake, name: "Keep Awake", summary: "Stop your Mac from sleeping for a while.", category: .mac, symbol: "cup.and.saucer", keywords: ["caffeinate", "sleep"]),
@@ -188,6 +191,10 @@ enum ToolCatalog {
         Tool(id: .wifiPassword, name: "Wi-Fi Password & QR", summary: "Reveal a saved password, share a join code.", category: .mac, symbol: "wifi", keywords: ["network", "share"]),
         Tool(id: .ejectDisks, name: "Eject All Disks", summary: "Safely eject every external drive at once.", category: .mac, symbol: "eject", keywords: ["unmount", "usb"]),
         Tool(id: .presentationMode, name: "Presentation Mode", summary: "Hide desktop clutter before you share.", category: .mac, symbol: "rectangle.on.rectangle", keywords: ["screen share", "meeting", "zoom"]),
+        Tool(id: .loginItems, name: "Login & Background Items", summary: "See what starts automatically with your Mac.", category: .mac, symbol: "person.badge.clock", keywords: ["startup", "launch agents", "daemons"]),
+        Tool(id: .deadPixelTest, name: "Dead Pixel Test", summary: "Full-screen colors to spot stuck pixels.", category: .mac, symbol: "square.grid.3x3.fill", keywords: ["display", "screen", "pixels"]),
+        Tool(id: .cleanKeyboard, name: "Clean Keyboard", summary: "Lock keys and clicks while you wipe them.", category: .mac, symbol: "keyboard", keywords: ["lock", "cleaning", "trackpad"]),
+        Tool(id: .displayControl, name: "Display Control", summary: "Switch resolution and refresh rate.", category: .mac, symbol: "display", keywords: ["resolution", "hz", "monitor", "scaling"]),
 
         // MARK: Developer
         Tool(id: .jsonFormatter, name: "JSON Formatter", summary: "Pretty-print, minify and validate JSON.", category: .developer, symbol: "curlybraces", keywords: ["json", "beautify", "validate", "lint"]),

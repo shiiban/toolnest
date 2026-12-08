@@ -75,6 +75,8 @@ enum ToolViewFactory {
         case .qrCode: return AnyView(QRCodeTool())
         case .zipUnzip: return AnyView(ZipUnzipTool())
         case .findDuplicates: return AnyView(FindDuplicatesTool())
+        case .organizeDownloads: return AnyView(OrganizeDownloadsTool())
+        case .storageExplorer: return AnyView(StorageExplorerTool())
         // Mac
         case .keepAwake: return AnyView(KeepAwakeTool())
         case .clipboardHistory: return AnyView(ClipboardHistoryTool())
@@ -84,6 +86,10 @@ enum ToolViewFactory {
         case .wifiPassword: return AnyView(WifiPasswordTool())
         case .ejectDisks: return AnyView(EjectDisksTool())
         case .presentationMode: return AnyView(PresentationModeTool())
+        case .loginItems: return AnyView(LoginItemsTool())
+        case .deadPixelTest: return AnyView(DeadPixelTestTool())
+        case .cleanKeyboard: return AnyView(CleanKeyboardTool())
+        case .displayControl: return AnyView(DisplayControlTool())
         // Developer
         case .jsonFormatter: return AnyView(JSONFormatterTool())
         case .base64: return AnyView(Base64Tool())
