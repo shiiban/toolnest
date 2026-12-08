@@ -12,6 +12,7 @@ struct ToolnestApp: App {
                 .environment(Dependencies.shared)
         }
         .commands {
+            CommandGroup(after: .appInfo) { UpdateToolnestButton() }
             CommandGroup(replacing: .newItem) {
                 Button("Open Toolnest Window") { WindowManager.shared.showMain() }
                     .keyboardShortcut("n")
